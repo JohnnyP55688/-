@@ -4,7 +4,7 @@ param(
     [string]$DotNet = 'dotnet',
     [string]$Velopack = 'vpk',
     [string]$NativeShim,
-    [string]$Version = '0.1.4'
+    [string]$Version = '0.1.5'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -41,6 +41,6 @@ foreach ($file in @('README.md', 'LICENSE')) {
 $releaseNotes = Join-Path $root 'CHANGELOG.md'
 $pack = @('pack', '-u', 'PinkXIVLauncherCN', '-v', $Version, '-p', $launcher, '-o', $dist,
     '-e', 'PinkXIVLauncherCN.exe', '--channel', 'win', '--runtime', 'win-x64', '--packAuthors', 'JohnnyP55688',
-    '--packTitle', 'XIVLauncherCN (Pink）', '--framework', 'net10-x64-desktop', '--releaseNotes', $releaseNotes, '--delta', 'None')
+    '--packTitle', 'XIVLauncherCN (Pink）', '--icon', (Join-Path $root 'src\XIVLauncher\Resources\dalamud_icon.ico'), '--framework', 'net10-x64-desktop', '--releaseNotes', $releaseNotes, '--delta', 'None')
 & $Velopack @pack
 if ($LASTEXITCODE) { throw 'Velopack packaging failed.' }

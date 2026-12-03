@@ -1,5 +1,7 @@
 # XIVLauncherCN (Pink）
 
+<img src="src/XIVLauncher/Resources/logo.png" alt="XIVLauncherCN (Pink）图标" width="96" />
+
 这是面向《最终幻想 XIV》国服的 Windows 社区启动器预览版，基于 [XIVLauncherCN（Soil）3.0.1](https://github.com/AtmoOmen/FFXIVQuickLauncher/releases/tag/3.0.1)。感谢 AtmoOmen、XIVLauncher 与 Dalamud 贡献者。启动器依 GNU GPL v3 提供，详见 [LICENSE](LICENSE)。下列第三方插件各自独立维护。
 
 ## 安装与使用
