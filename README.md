@@ -20,6 +20,6 @@
 
 ## GitHub 更新
 
-发行仓库预设为 `JohnnyP55688/-`。启动器直接读取 GitHub Releases 的公开下载文件。广告配置通过 GitHub Raw 分发。推送 `v*` 标签后，GitHub Actions 构建并发布安装包、便携包、Velopack 更新索引及更新包。使用安装版的用户可在启动时获取新版本。便携版可在 Releases 下载新版。无需自租更新服务器。Dalamud 核心与游戏补丁沿用各自的上游分发渠道。
+发行仓库预设为 `JohnnyP55688/-`。启动器直接读取 GitHub Releases 的公开下载文件。广告配置通过 GitHub Raw 分发。推送 `v*` 标签后，GitHub Actions 构建并发布安装包、便携包、Velopack 更新索引及更新包。使用安装版的用户可在启动时获取新版本。便携版可在 Releases 下载新版。无需自租更新服务器。游戏补丁沿用上游渠道。对于当前受支持的国服版本，如果本机已有能匹配校验清单的 OtterCorp Dalamud 15.0.4.2 构建和配套资源，Pink 会复制其核心和资源到自己的缓存目录。其他安装沿用原本的 Dalamud 分发渠道。兼容模式不读取旧启动器的账号或插件配置。
 
 本地构建由 [Build-PinkPreview.ps1](scripts/Build-PinkPreview.ps1) 完成。需要 .NET 10 SDK、Rust、Velopack CLI 和 API 15 的 Dalamud 引用。构建与打包使用的第三方依赖见项目文件。兼容的现有 VCDIFF 原生库可通过 `-NativeShim` 显式指定。

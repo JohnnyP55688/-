@@ -105,6 +105,8 @@ public class DalamudSession
             GameVersion             = gameVersionProvider.GetVersion(gamePath),
             WorkingDirectory        = updater.Runner.Directory?.FullName ?? updater.Runner.DirectoryName ?? Environment.CurrentDirectory,
             DelayInitializeMs       = injectionDelay,
+            ClientLanguage          = updater.UsesLocalCompatibilityCore ? 1 : 4,
+            ManagedRestart          = !updater.UsesLocalCompatibilityCore,
             TroubleshootingPackData = troubleshootingData,
             LauncherDirectory       = AppContext.BaseDirectory
         };

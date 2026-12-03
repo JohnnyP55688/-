@@ -14,6 +14,8 @@ public class DalamudUpdater
 {
     public DirectoryInfo Runtime { get; }
 
+    internal bool UsesLocalCompatibilityCore { get; private set; }
+
     private DateTime? lastCompletionUTC;
     private Task?     updateTask;
 
@@ -173,6 +175,23 @@ public class DalamudUpdater
         {
             Log.Information("[DUPDATE] 开始 Dalamud 更新进程");
 
+            if (LocalDalamudCompatibility.TryPrepare(addonDirectory) is { } compatible)
+            {
+                runtimeVersion = LocalDalamudCompatibility.RuntimeVersion;
+                await UpdateRuntimeAsync().ConfigureAwait(false);
+                Version = LocalDalamudCompatibility.Version;
+                OnlineHash = LocalDalamudCompatibility.ManifestHash;
+                Runner = new FileInfo(Path.Combine(compatible.Core.FullName, "Dalamud.Injector.exe"));
+                AssetDirectory = compatible.Assets;
+                UsesLocalCompatibilityCore = true;
+                SetLoadingDetail("正在启动...");
+                ReportLoadingProgressCore(null, 0, null);
+                Log.Information("[DUPDATE] 本机兼容核心 {Version} 准备完毕，已校验核心文件并使用配套资源。", Version);
+                return;
+            }
+
+            refreshVersionInfo |= UsesLocalCompatibilityCore;
+            UsesLocalCompatibilityCore = false;
             await InitVersionInfoAsync(refreshVersionInfo);
             var paths                  = PreparePaths();
             var currentVersionVerified = await UpdateDalamudCoreAsync(paths.addonPath, paths.currentVersionPath);
@@ -316,9 +335,13 @@ public class DalamudUpdater
         }
     }
 
-    public static bool CheckDalamudIntegrity
+    public static bool CheckDalamudIntegrity(DirectoryInfo addonPath) =>
+        CheckDalamudIntegrity(addonPath, OnlineHash);
+
+    internal static bool CheckDalamudIntegrity
     (
-        DirectoryInfo addonPath
+        DirectoryInfo addonPath,
+        string expectedManifestHash
     )
     {
         try
@@ -347,13 +370,13 @@ public class DalamudUpdater
                 return false;
             }
 
-            if (!string.IsNullOrEmpty(OnlineHash))
+            if (!string.IsNullOrEmpty(expectedManifestHash))
             {
                 var hashHash = ComputeFileHash(hashesPath);
 
-                if (OnlineHash != hashHash)
+                if (expectedManifestHash != hashHash)
                 {
-                    Log.Error("[UPDATE] hashes.json 哈希比对不一致, 本地: {LocalHash}, 远程: {OnlineHash}", hashHash, OnlineHash);
+                    Log.Error("[UPDATE] hashes.json 哈希比对不一致, 本地: {LocalHash}, 远程: {OnlineHash}", hashHash, expectedManifestHash);
                     return false;
                 }
             }

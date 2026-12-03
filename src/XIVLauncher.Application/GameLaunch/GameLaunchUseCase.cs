@@ -568,7 +568,7 @@ public sealed class GameLaunchUseCase
                             new GameLaunchFailure
                             (
                                 "XIVLauncher 无法正确启动游戏",
-                                null,
+                                exception is DalamudRunnerException ? "可从启动按钮旁的菜单选择「无 Dalamud 启动」进入游戏。" : null,
                                 null
                             )
                         );

@@ -35,7 +35,7 @@ public partial class DalamudInjector : IDalamudRunner
             DalamudInjectorArgs.LoggingPath(startInfo.LoggingPath),
             DalamudInjectorArgs.PluginDirectory(startInfo.PluginDirectory),
             DalamudInjectorArgs.AssetDirectory(startInfo.AssetDirectory),
-            DalamudInjectorArgs.ClientLanguage(4),
+            DalamudInjectorArgs.ClientLanguage(startInfo.ClientLanguage),
             DalamudInjectorArgs.DelayInitialize(startInfo.DelayInitializeMs),
             DalamudInjectorArgs.TsPackB64(Convert.ToBase64String(Encoding.UTF8.GetBytes(startInfo.TroubleshootingPackData))),
             DalamudInjectorArgs.LauncherDirectory(startInfo.LauncherDirectory)
@@ -44,7 +44,8 @@ public partial class DalamudInjector : IDalamudRunner
         if (safeMode) launchArguments.Add("--no-plugin");
         if (noThirdPlugins) launchArguments.Add(DalamudInjectorArgs.NO_THIRD_PARTY);
 
-        launchArguments.Add(DalamudInjectorArgs.MANAGED_RESTART);
+        if (startInfo.ManagedRestart)
+            launchArguments.Add(DalamudInjectorArgs.MANAGED_RESTART);
 
         var shouldElevate = elevate && !PlatformHelpers.IsElevated();
         var psi = new ProcessStartInfo(runner.FullName)
@@ -174,7 +175,7 @@ public partial class DalamudInjector : IDalamudRunner
             DalamudInjectorArgs.LoggingPath(dalamudStartInfo.LoggingPath),
             DalamudInjectorArgs.PluginDirectory(dalamudStartInfo.PluginDirectory),
             DalamudInjectorArgs.AssetDirectory(dalamudStartInfo.AssetDirectory),
-            DalamudInjectorArgs.ClientLanguage(4),
+            DalamudInjectorArgs.ClientLanguage(dalamudStartInfo.ClientLanguage),
             DalamudInjectorArgs.DelayInitialize(dalamudStartInfo.DelayInitializeMs),
             DalamudInjectorArgs.TsPackB64(Convert.ToBase64String(Encoding.UTF8.GetBytes(dalamudStartInfo.TroubleshootingPackData))),
             DalamudInjectorArgs.LauncherDirectory(dalamudStartInfo.LauncherDirectory)
@@ -195,8 +196,8 @@ public partial class DalamudInjector : IDalamudRunner
         if (noThirdPlugins)
             launchArguments.Add(DalamudInjectorArgs.NO_THIRD_PARTY);
 
-        // 始终启用托管重启: 崩溃处理器据此把重启决策编码进退出码, 由 RestartMonitor 接管
-        launchArguments.Add(DalamudInjectorArgs.MANAGED_RESTART);
+        if (dalamudStartInfo.ManagedRestart)
+            launchArguments.Add(DalamudInjectorArgs.MANAGED_RESTART);
 
         launchArguments.Add("--");
         launchArguments.Add(gameArgs);

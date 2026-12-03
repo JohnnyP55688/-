@@ -1,3 +1,7 @@
+# XIVLauncherCN (Pink） 0.1.4
+
+- 检测到本机已有兼容的国服 Dalamud 15.0.4.2 时，使用独立副本及配套资源，并按该版本支持的启动参数加载。
+
 # XIVLauncherCN (Pink） 0.1.3
 
 - 启动器窗口、快捷方式和产品显示名统一为 XIVLauncherCN (Pink）。
