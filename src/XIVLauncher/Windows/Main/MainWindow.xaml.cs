@@ -75,6 +75,10 @@ public partial class MainWindow
         Title += " v" + AppUtil.GetAssemblyVersion();
     }
 
+
+    private void PinkComponents_OnClick(object sender, RoutedEventArgs e) => PinkHome.ShowComponents();
+
+    private void PinkServices_OnClick(object sender, RoutedEventArgs e) => PinkHome.ShowServices();
     private MainWindowViewModel Model => (MainWindowViewModel)DataContext;
 
     public async Task InitializeAsync()

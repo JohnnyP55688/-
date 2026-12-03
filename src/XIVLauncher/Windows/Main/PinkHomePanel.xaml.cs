@@ -5,6 +5,7 @@ using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using XIVLauncher.Core;
 using XIVLauncher.Core.Constants;
@@ -16,21 +17,18 @@ public partial class PinkHomePanel
     private const string MaintainerURL = "https://github.com/JohnnyP55688";
     private const string SponsorFeedURL = "https://raw.githubusercontent.com/JohnnyP55688/-/main/src/XIVLauncher/PinkSponsors.json";
     private static readonly HttpClient sponsorClient = new() { Timeout = TimeSpan.FromSeconds(5), MaxResponseContentBufferSize = 16_384 };
-    private readonly DispatcherTimer refreshTimer = new() { Interval = TimeSpan.FromSeconds(3) };
+    private static readonly HttpClient artworkClient = new() { Timeout = TimeSpan.FromSeconds(7), MaxResponseContentBufferSize = 4 * 1024 * 1024 };
+    private static readonly Brush Muted = new SolidColorBrush(Color.FromRgb(222, 193, 213));
+    private Sponsor[] sponsors = [];
+    private int sponsorIndex;
+    private int artworkRequest;
     private AppPaths? paths;
     private Func<DirectoryInfo?>? getGamePath;
 
     public PinkHomePanel()
     {
         InitializeComponent();
-        Loaded += (_, _) =>
-        {
-            LoadSponsors();
-            Refresh();
-            refreshTimer.Start();
-        };
-        Unloaded += (_, _) => refreshTimer.Stop();
-        refreshTimer.Tick += (_, _) => Refresh();
+        Loaded += (_, _) => LoadSponsors();
     }
 
     internal void Initialize(AppPaths appPaths, Func<DirectoryInfo?> gamePath)
@@ -39,38 +37,37 @@ public partial class PinkHomePanel
         getGamePath = gamePath;
     }
 
-    private void Refresh()
-    {
-        if (paths == null) return;
-        var snapshot = PinkPluginSetup.ReadStatus(paths, getGamePath?.Invoke());
-        GameVersionText.Text = snapshot.GameVersion is { Length: > 0 } version
-            ? $"本机客户端 · {version}"
-            : "请先选择游戏安装目录";
-        FeatureRows.ItemsSource = snapshot.Features;
-    }
-
     private async void LoadSponsors()
     {
         var defaults = Path.Combine(AppContext.BaseDirectory, "PinkSponsors.json");
         var custom = paths == null ? defaults : Path.Combine(paths.RoamingPath, "PinkSponsors.json");
-        var sponsors = ReadSponsors(File.Exists(custom) ? custom : defaults) ?? ReadSponsors(defaults);
-        ShowSponsors(sponsors);
-        if (custom != defaults && File.Exists(custom)) return;
+        var local = ReadSponsors(custom);
+        ApplySponsors(local ?? ReadSponsors(defaults));
+        if (local?.Any(IsDisplayable) == true) return;
+
         try
         {
             var remote = JsonSerializer.Deserialize<Sponsor[]>(await sponsorClient.GetStringAsync(SponsorFeedURL));
-            if (remote is { Length: > 0 }) ShowSponsors(remote);
+            if (remote?.Any(IsDisplayable) == true) ApplySponsors(remote);
         }
         catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException or JsonException)
         {
-            // Keep the bundled slots available during the first run and offline.
+            // Offline startup keeps the bundled advertisements.
         }
     }
 
-    private void ShowSponsors(Sponsor[]? sponsors) =>
-        SponsorRows.ItemsSource = sponsors?.Where(item =>
-                !string.IsNullOrWhiteSpace(item.Label) && !string.IsNullOrWhiteSpace(item.Title))
-            .Take(3).ToArray();
+    private static bool IsDisplayable(Sponsor? sponsor) =>
+        sponsor != null && !string.IsNullOrWhiteSpace(sponsor.Title) && !string.IsNullOrWhiteSpace(sponsor.Label);
+
+    private void ApplySponsors(Sponsor[]? entries)
+    {
+        sponsors = entries?.Where(IsDisplayable).Take(3).ToArray() ?? [];
+        if (sponsors.Length == 0)
+            sponsors = [new("合作广告位", "广告位招募中", null, null, "查看合作方式")];
+        sponsorIndex = 0;
+        Navigation.Visibility = sponsors.Length > 1 ? Visibility.Visible : Visibility.Collapsed;
+        ShowSponsor();
+    }
 
     private static Sponsor[]? ReadSponsors(string file)
     {
@@ -86,62 +83,121 @@ public partial class PinkHomePanel
         }
     }
 
-    private async void InstallPlugin_OnClick(object sender, RoutedEventArgs e)
+    private async void ShowSponsor()
     {
-        if (paths == null || sender is not Button button) return;
-        button.IsEnabled = false;
+        var entry = sponsors[sponsorIndex];
+        var request = ++artworkRequest;
+        SponsorTitle.Text = entry.Title;
+        SponsorLabel.Text = entry.Label;
+        SponsorDetail.Text = entry.Description ?? (GetHTTPSURI(entry.URL) == null ? "查看合作方式" : string.Empty);
+        SponsorImage.Source = null;
+        SponsorImage.Visibility = Visibility.Collapsed;
+        Placeholder.Visibility = Visibility.Visible;
+
+        if (GetHTTPSURI(entry.ImageURL) is not { } uri) return;
         try
         {
-            InstallStatus.Text = "正在准备首日组件…";
-            InstallStatus.Text = await Task.Run(() => PinkPluginSetup.Install(paths));
-            Refresh();
+            using var response = await artworkClient.GetAsync(uri);
+            response.EnsureSuccessStatusCode();
+            var data = await response.Content.ReadAsByteArrayAsync();
+            if (request != artworkRequest) return;
+            using var stream = new MemoryStream(data, writable: false);
+            var image = new BitmapImage();
+            image.BeginInit();
+            image.CacheOption = BitmapCacheOption.OnLoad;
+            image.DecodePixelWidth = 1600;
+            image.StreamSource = stream;
+            image.EndInit();
+            image.Freeze();
+            SponsorImage.Source = image;
+            SponsorImage.Visibility = Visibility.Visible;
+            Placeholder.Visibility = Visibility.Collapsed;
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException or JsonException)
+        catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException or FormatException
+                                   or NotSupportedException or InvalidOperationException or IOException)
         {
-            InstallStatus.Text = ex.Message;
-        }
-        finally
-        {
-            button.IsEnabled = true;
+            // A missing or unsupported creative leaves the sponsor text visible.
         }
     }
 
-    private void Services_OnClick(object sender, RoutedEventArgs e) => ShowServices();
+    private void PreviousSponsor_OnClick(object sender, RoutedEventArgs e) => ChangeSponsor(-1);
+
+    private void NextSponsor_OnClick(object sender, RoutedEventArgs e) => ChangeSponsor(1);
+
+    private void ChangeSponsor(int step)
+    {
+        if (sponsors.Length == 0) return;
+        sponsorIndex = (sponsorIndex + step + sponsors.Length) % sponsors.Length;
+        ShowSponsor();
+    }
 
     private void Sponsor_OnClick(object sender, RoutedEventArgs e)
     {
-        if (sender is Button { Tag: Sponsor sponsor } && TryOpen(sponsor.URL)) return;
-        ShowServices();
+        if (sponsors.Length == 0 || !TryOpen(sponsors[sponsorIndex].URL)) ShowServices();
     }
 
-    private void ShowServices()
+    internal void ShowComponents()
+    {
+        if (paths == null) return;
+        var panel = new StackPanel { Margin = new Thickness(22) };
+        var version = new TextBlock { Foreground = Muted, Margin = new Thickness(0, 0, 0, 12) };
+        var status = new TextBlock { TextWrapping = TextWrapping.Wrap, LineHeight = 25 };
+        var result = new TextBlock { Foreground = Muted, TextWrapping = TextWrapping.Wrap };
+        var install = new Button { Content = "安装首日组件", HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 12, 0, 8) };
+        void Refresh()
+        {
+            var snapshot = PinkPluginSetup.ReadStatus(paths, getGamePath?.Invoke());
+            version.Text = snapshot.GameVersion.Length > 0
+                ? $"本机客户端 · {snapshot.GameVersion}"
+                : "请先选择游戏安装目录";
+            status.Text = string.Join(Environment.NewLine, snapshot.Features.Select(feature => $"{feature.Name}　{feature.Status}"));
+        }
+        install.Click += async (_, _) =>
+        {
+            install.IsEnabled = false;
+            result.Text = "正在准备首日组件…";
+            try
+            {
+                result.Text = await Task.Run(() => PinkPluginSetup.Install(paths));
+                Refresh();
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException or JsonException)
+            {
+                result.Text = ex.Message;
+            }
+            finally
+            {
+                install.IsEnabled = true;
+            }
+        };
+        panel.Children.Add(version);
+        panel.Children.Add(status);
+        panel.Children.Add(install);
+        panel.Children.Add(result);
+        var dialog = CreateDialog("粉卫月 · 插件组件", panel);
+        var timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(3) };
+        timer.Tick += (_, _) => Refresh();
+        dialog.Closed += (_, _) => timer.Stop();
+        Refresh();
+        timer.Start();
+        dialog.ShowDialog();
+    }
+
+    internal void ShowServices()
     {
         var panel = new StackPanel { Margin = new Thickness(22) };
-        var dialog = new Window
-        {
-            Title = "粉卫月 · 服务与赞助",
-            Owner = Window.GetWindow(this),
-            SizeToContent = SizeToContent.Height,
-            Width = 525,
-            ResizeMode = ResizeMode.NoResize,
-            WindowStartupLocation = WindowStartupLocation.CenterOwner,
-            Background = new SolidColorBrush(Color.FromRgb(37, 25, 39)),
-            Foreground = Brushes.White,
-            Content = panel,
-        };
         void AddService(string title, string detail)
         {
             panel.Children.Add(new TextBlock { Text = title, FontSize = 16, FontWeight = FontWeights.SemiBold });
             panel.Children.Add(new TextBlock
             {
-                Text = detail, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 3, 0, 12),
-                Foreground = new SolidColorBrush(Color.FromRgb(222, 193, 213)),
+                Text = detail, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 3, 0, 12), Foreground = Muted,
             });
         }
         AddService("自愿赞助", "支持维护、测试和兼容更新。赞助渠道待开通。");
         AddService("按次技术服务", "配置迁移、更新故障排查和插件冲突诊断，按问题单独报价。");
         AddService("配置服务 · 筹备中", "跨设备配置备份与团队模板管理，服务开通后再接受订阅。");
-        AddService("赞助广告合作", "登录页预留三个展示位，可按期刊登工作室或社区的合规服务。联系维护者确认内容、档期和报价。");
+        AddService("赞助广告合作", "登录页左侧提供三个可切换的大幅广告位。联系维护者确认展示内容、档期和报价。");
         var actions = new WrapPanel();
         var contact = new Button { Content = "维护者主页", Margin = new Thickness(0, 0, 8, 0) };
         contact.Click += (_, _) => TryOpen(MaintainerURL);
@@ -150,13 +206,29 @@ public partial class PinkHomePanel
         actions.Children.Add(contact);
         actions.Children.Add(updates);
         panel.Children.Add(actions);
-        dialog.ShowDialog();
+        CreateDialog("粉卫月 · 服务与赞助", panel).ShowDialog();
     }
+
+    private Window CreateDialog(string title, StackPanel panel) => new()
+    {
+        Title = title,
+        Owner = Window.GetWindow(this),
+        SizeToContent = SizeToContent.Height,
+        Width = 525,
+        ResizeMode = ResizeMode.NoResize,
+        WindowStartupLocation = WindowStartupLocation.CenterOwner,
+        Background = new SolidColorBrush(Color.FromRgb(37, 25, 39)),
+        Foreground = Brushes.White,
+        Content = panel,
+    };
+
+    private static Uri? GetHTTPSURI(string? destination) =>
+        Uri.TryCreate(destination, UriKind.Absolute, out var uri)
+        && uri.Scheme == Uri.UriSchemeHttps && uri.Host.Length != 0 && uri.UserInfo.Length == 0 ? uri : null;
 
     private static bool TryOpen(string? destination)
     {
-        if (!Uri.TryCreate(destination, UriKind.Absolute, out var uri)
-            || uri.Scheme != Uri.UriSchemeHttps || uri.Host.Length == 0 || uri.UserInfo.Length != 0) return false;
+        if (GetHTTPSURI(destination) is not { } uri) return false;
         try
         {
             Process.Start(new ProcessStartInfo(uri.AbsoluteUri) { UseShellExecute = true });
@@ -168,5 +240,5 @@ public partial class PinkHomePanel
         }
     }
 
-    private sealed record Sponsor(string Label, string Title, string? URL);
+    private sealed record Sponsor(string Label, string Title, string? URL, string? ImageURL, string? Description);
 }

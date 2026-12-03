@@ -1,5 +1,5 @@
 [
-  { "Id": "community", "Label": "社区广告位", "Title": "待招募" },
-  { "Id": "studio", "Label": "工作室广告位", "Title": "待招募" },
-  { "Id": "partner", "Label": "合作广告位", "Title": "待招募" }
+  { "Label": "社区广告位", "Title": "广告位招募中", "Description": "查看社区合作方式" },
+  { "Label": "工作室广告位", "Title": "工作室合作", "Description": "查看刊登方式和档期" },
+  { "Label": "合作广告位", "Title": "品牌与创作者合作", "Description": "联系维护者" }
 ]
