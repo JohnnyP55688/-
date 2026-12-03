@@ -109,6 +109,7 @@ public sealed class GameLaunchUseCase
             }
         }
 
+        var attachAfterLaunch = dalamudOk && dalamudSession.AttachAfterLaunch;
         var dotnetRuntimePath = dalamudLaunchCoordinator.RuntimeDirectory;
         stopwatch.Stop();
 
@@ -148,6 +149,35 @@ public sealed class GameLaunchUseCase
             return null;
         }
 
+        if (attachAfterLaunch)
+        {
+            try
+            {
+                // The normal launcher returns after it has found the game's window.
+                await Task.Delay(TimeSpan.FromSeconds(10), cancellationToken).ConfigureAwait(false);
+                if (!launched.UnderlyingProcess.HasExited)
+                {
+                    var gamePID = launched.ProcessID;
+                    Log.Information("[GameLaunch] 游戏窗口就绪，加载 Dalamud，进程 {GamePID}", gamePID);
+                    await Task.Run(() => dalamudSession.InjectGame(gamePID, noPlugins), cancellationToken).ConfigureAwait(false);
+                    Log.Information("[GameLaunch] Dalamud 注入器正常退出，进程 {GamePID}", gamePID);
+                }
+            }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+            {
+                launched.Dispose();
+                throw;
+            }
+            catch (Exception ex) when (ex is DalamudRunnerException or Win32Exception or InvalidOperationException)
+            {
+                Log.Warning(ex, "[GameLaunch] 游戏启动后加载 Dalamud 失败");
+                await presenter.ShowMessageAsync(
+                    LAUNCHER_TITLE,
+                    "游戏已启动，但未能加载 Dalamud。可回到启动器尝试手动注入。",
+                    GameLaunchMessageKind.Warning).ConfigureAwait(false);
+            }
+        }
+
         CompanionAppManager? companionAppManager = null;
 
         try
@@ -164,7 +194,7 @@ public sealed class GameLaunchUseCase
 
         try
         {
-            if (dalamudOk)
+            if (dalamudOk && !attachAfterLaunch)
             {
                 await RestartMonitor.MonitorAsync
                                     (
@@ -207,7 +237,7 @@ public sealed class GameLaunchUseCase
         {
             Log.Information("Game Exe:{ExePath}", request.EXEPath);
 
-            if (dalamudOk)
+            if (dalamudOk && !attachAfterLaunch)
             {
                 var compat = "RunAsInvoker ";
                 compat += request.DpiAwareness switch

@@ -31,5 +31,9 @@ public static class DalamudInjectorArgs
 
     public static string TsPackB64(string data) => $"--dalamud-tspack-b64={data}";
 
-    public static string LauncherDirectory(string path) => $"--launcher-directory=\"{path}\"";
+    public static string LauncherDirectory(string path)
+    {
+        var trailingSeparators = path.Length - path.TrimEnd('\\').Length;
+        return $"--launcher-directory=\"{path}{new string('\\', trailingSeparators)}\"";
+    }
 }

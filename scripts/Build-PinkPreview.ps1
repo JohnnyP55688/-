@@ -4,7 +4,7 @@ param(
     [string]$DotNet = 'dotnet',
     [string]$Velopack = 'vpk',
     [string]$NativeShim,
-    [string]$Version = '0.1.5'
+    [string]$Version = '0.1.6'
 )
 
 $ErrorActionPreference = 'Stop'

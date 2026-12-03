@@ -19,6 +19,8 @@ public class DalamudSession
     IDalamudGameVersionProvider gameVersionProvider
 )
 {
+    public bool AttachAfterLaunch => updater.UsesLocalCompatibilityCore && loadMethod != DalamudLoadMethod.ACLonly;
+
     public async Task<DalamudInstallState> EnsureReadyAsync(DirectoryInfo gamePathDir)
     {
         Log.Information("[HOOKS] DalamudSession::EnsureReady(gp:{GamePath})", gamePathDir.FullName);
