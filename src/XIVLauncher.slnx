@@ -1,0 +1,19 @@
+<Solution>
+    <Configurations>
+        <BuildType Name="Debug" />
+        <BuildType Name="Release" />
+        <BuildType Name="ReleaseNoUpdate" />
+        <Platform Name="x64" />
+    </Configurations>
+    <Project Path="XIVLauncher.ArgReader/XIVLauncher.ArgReader.csproj" />
+    <Project Path="XIVLauncher.Core/XIVLauncher.Core.csproj" />
+    <Project Path="XIVLauncher.Game/XIVLauncher.Game.csproj" />
+    <Project Path="XIVLauncher.GamePatch/XIVLauncher.GamePatch.csproj" />
+    <Project Path="XIVLauncher.Accounts/XIVLauncher.Accounts.csproj" />
+    <Project Path="XIVLauncher.Login/XIVLauncher.Login.csproj" />
+    <Project Path="XIVLauncher.Dalamud/XIVLauncher.Dalamud.csproj" />
+    <Project Path="XIVLauncher.Settings/XIVLauncher.Settings.csproj" />
+    <Project Path="XIVLauncher.Application/XIVLauncher.Application.csproj" />
+    <Project Path="XIVLauncher/XIVLauncher.csproj" />
+    <Project Path="XIVLauncher.VCDIFFShim/XIVLauncher.VCDIFFShim.csproj" />
+</Solution>

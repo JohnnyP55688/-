@@ -1,0 +1,13 @@
+<Project>
+
+    <PropertyGroup Label="Target">
+        <PlatformTarget>x64</PlatformTarget>
+        <Platforms>x64</Platforms>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <LangVersion>preview</LangVersion>
+        <NoWarn>1701;1702;IDE1006;IDE0300;MSB3270;MSB324;MSB3305;NU1903</NoWarn>
+        <SatelliteResourceLanguages>xxx</SatelliteResourceLanguages>
+    </PropertyGroup>
+
+</Project>

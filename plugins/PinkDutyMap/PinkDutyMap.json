@@ -1,0 +1,12 @@
+{
+  "Author": "JohnnyP55688",
+  "Name": "粉卫月副本地图",
+  "InternalName": "PinkDutyMap",
+  "Punchline": "副本地图、当前位置和路线。",
+  "Description": "通过 /pinkmap 查看副本地图，记录走过的路线或显示本机已有的 AutoDuty 路线。",
+  "ApplicableVersion": "any",
+  "DalamudApiLevel": 15,
+  "RepoUrl": "https://github.com/JohnnyP55688/PinkXIVLauncher",
+  "Tags": ["map", "duty", "CN"],
+  "LoadRequiredState": 0
+}

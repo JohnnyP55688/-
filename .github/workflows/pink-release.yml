@@ -1,0 +1,45 @@
+name: Pink launcher release
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Prepare Windows build tools and pinned Dalamud references
+        shell: pwsh
+        run: |
+          rustup show active-toolchain
+          if ($LASTEXITCODE) { throw 'Rust toolchain is unavailable.' }
+          dotnet tool install vpk --tool-path "$env:RUNNER_TEMP\velopack" --version 1.2.161
+          if ($LASTEXITCODE) { throw 'Unable to install Velopack.' }
+          $bundle = Join-Path $env:RUNNER_TEMP 'dalamud.7z'
+          $refs = Join-Path $env:RUNNER_TEMP 'dalamud'
+          Invoke-WebRequest 'https://dalamud-dis.atmoomen.top/26-12-02-02/latest.7z' -OutFile $bundle
+          if ((Get-FileHash -LiteralPath $bundle).Hash -ne '339F989B8A0DE65DA671761DC3A88B583012DF47040FEF76D22645591C520747') {
+            throw 'Dalamud references do not match the pinned build.'
+          }
+          & .\src\XIVLauncher\Resources\7zr.exe x $bundle "-o$refs" -y
+          if ($LASTEXITCODE) { throw 'Unable to extract Dalamud references.' }
+      - name: Build packages
+        shell: pwsh
+        run: |
+          $version = $env:GITHUB_REF_NAME.TrimStart('v')
+          .\scripts\Build-PinkPreview.ps1 -DalamudRoot "$env:RUNNER_TEMP\dalamud" -Velopack "$env:RUNNER_TEMP\velopack\vpk.exe" -Version $version
+      - name: Publish GitHub Releases assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $assets = Get-ChildItem -File -LiteralPath .\dist | ForEach-Object FullName
+          gh release create "$env:GITHUB_REF_NAME" @assets --verify-tag --notes-file CHANGELOG.md
+          if ($LASTEXITCODE) { throw 'Release upload failed.' }

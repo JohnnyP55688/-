@@ -1,0 +1,5 @@
+[
+  { "Id": "community", "Label": "社区广告位", "Title": "待招募" },
+  { "Id": "studio", "Label": "工作室广告位", "Title": "待招募" },
+  { "Id": "partner", "Label": "合作广告位", "Title": "待招募" }
+]
