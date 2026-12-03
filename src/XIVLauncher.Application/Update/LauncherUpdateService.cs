@@ -33,7 +33,7 @@ public sealed class LauncherUpdateService
                 Links.LAUNCHER_DISTRIBUTE_BASE_URL
             );
 
-            var updateSource = new GithubSource(Links.LAUNCHER_DISTRIBUTE_BASE_URL, null, false);
+            var updateSource = new SimpleWebSource(Links.LAUNCHER_DISTRIBUTE_BASE_URL);
             var updateManager = new UpdateManager(updateSource, updateOptions);
             if (!updateManager.IsInstalled)
                 return LauncherUpdateOutcome.Continue;
@@ -42,7 +42,10 @@ public sealed class LauncherUpdateService
             var newRelease = await updateManager.CheckForUpdatesAsync().ConfigureAwait(false);
 
             if (newRelease == null)
+            {
+                Log.Information("GitHub 发行源检查完成，已是最新版本。");
                 return LauncherUpdateOutcome.Continue;
+            }
 
             cancellationToken.ThrowIfCancellationRequested();
 

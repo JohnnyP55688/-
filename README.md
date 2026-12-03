@@ -20,6 +20,6 @@
 
 ## GitHub 更新
 
-发行仓库预设为 `JohnnyP55688/-`。更新通过 GitHub Releases 发布，广告配置可通过 GitHub Raw 分发。推送 `v*` 标签后，GitHub Actions 构建并发布安装包、便携包、Velopack 更新索引及更新包。使用安装版的用户可在启动时获取新版本。便携版可在 Releases 下载新版。无需自租更新服务器。Dalamud 核心与游戏补丁沿用各自的上游分发渠道。
+发行仓库预设为 `JohnnyP55688/-`。启动器直接读取 GitHub Releases 的公开下载文件。广告配置通过 GitHub Raw 分发。推送 `v*` 标签后，GitHub Actions 构建并发布安装包、便携包、Velopack 更新索引及更新包。使用安装版的用户可在启动时获取新版本。便携版可在 Releases 下载新版。无需自租更新服务器。Dalamud 核心与游戏补丁沿用各自的上游分发渠道。
 
 本地构建由 [Build-PinkPreview.ps1](scripts/Build-PinkPreview.ps1) 完成。需要 .NET 10 SDK、Rust、Velopack CLI 和 API 15 的 Dalamud 引用。构建与打包使用的第三方依赖见项目文件。兼容的现有 VCDIFF 原生库可通过 `-NativeShim` 显式指定。

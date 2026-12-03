@@ -29,7 +29,7 @@ public static class Links
 
     #region 启动器
 
-    public const string LAUNCHER_DISTRIBUTE_BASE_URL = REPO_URL;
+    public const string LAUNCHER_DISTRIBUTE_BASE_URL = REPO_URL + "/releases/latest/download/";
 
     #endregion
 
