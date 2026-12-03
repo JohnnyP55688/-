@@ -82,7 +82,7 @@ public partial class ChangelogWindow
 
     public void UpdateVersion(string version)
     {
-        Model.UpdateNotice = "粉卫月 已更新至新版本";
+        Model.UpdateNotice = "XIVLauncherCN (Pink） 已更新至新版本";
         Model.VersionText  = $"v{version}";
     }
 

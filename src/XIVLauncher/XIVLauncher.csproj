@@ -1,9 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
-        <Product>粉卫月</Product>
-        <AssemblyTitle>粉卫月</AssemblyTitle>
-        <Description>粉卫月社区启动器</Description>
-        <VersionPrefix>0.1.2</VersionPrefix>
+        <Product>XIVLauncherCN (Pink）</Product>
+        <AssemblyTitle>XIVLauncherCN (Pink）</AssemblyTitle>
+        <Description>XIVLauncherCN (Pink）社区启动器</Description>
+        <VersionPrefix>0.1.3</VersionPrefix>
     </PropertyGroup>
 
     <PropertyGroup>

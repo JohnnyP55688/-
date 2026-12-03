@@ -1,4 +1,4 @@
-# 粉卫月 PinkXIVLauncherCN
+# XIVLauncherCN (Pink）
 
 这是面向《最终幻想 XIV》国服的 Windows 社区启动器预览版，基于 [XIVLauncherCN（Soil）3.0.1](https://github.com/AtmoOmen/FFXIVQuickLauncher/releases/tag/3.0.1)。感谢 AtmoOmen、XIVLauncher 与 Dalamud 贡献者。启动器依 GNU GPL v3 提供，详见 [LICENSE](LICENSE)。下列第三方插件各自独立维护。
 
@@ -6,7 +6,7 @@
 
 1. 安装版运行 `PinkXIVLauncherCN-win-Setup.exe`。便携版解压整个 ZIP，打开 `PinkXIVLauncherCN.exe`。当前构建面向 Windows 11（x64），需要 .NET 10 Desktop Runtime。
 2. 首次启动选择国服游戏根目录。当前预览版的 Dalamud 入口允许客户端 `2026.11.25.0000.0000`。客户端版本变化后需要重新验证适配。
-3. 退出游戏，在登录页右下角打开「插件组件」，再点「安装首日组件」。安装使用独立目录 `%APPDATA%\PinkXIVLauncherCN`。如果原国服卫月已安装兼容版本，粉卫月可从本机导入 WrathCombo、Questionable、vnavmesh、Lifestream、TextAdvance 的插件文件。它们的旧配置不会一同复制，缺失的组件会显示在登录页。
+3. 退出游戏，在登录页右下角打开「插件组件」，再点「安装首日组件」。安装使用独立目录 `%APPDATA%\PinkXIVLauncherCN`。如果原国服卫月已安装兼容版本，XIVLauncherCN (Pink）可从本机导入 WrathCombo、Questionable、vnavmesh、Lifestream、TextAdvance 的插件文件。它们的旧配置不会一同复制，缺失的组件会显示在登录页。
 4. 登录后输入 `/pinkmap`，查看当前副本楼层、角色位置和已记录的路线。现有卫月目录里有对应 AutoDuty 路线时，可预览该路线。窗口也提供打开 WrathCombo 和 Questionable 的入口。
 5. 登录页区分磁盘已安装与游戏内加载状态。游戏内加载状态来自地图组件写入的本地心跳。预览版仍需逐项完成战斗、任务执行及副本叠图的游戏内复测。
 

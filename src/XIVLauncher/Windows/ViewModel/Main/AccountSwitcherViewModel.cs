@@ -150,7 +150,7 @@ internal sealed partial class AccountSwitcherViewModel : ObservableObject
             dialogService.ShowMessage
             (
                 $"创建桌面快捷方式失败。\n{ex.Message}",
-                "粉卫月",
+                "XIVLauncherCN (Pink）",
                 MessageBoxButton.OK,
                 MessageBoxImage.Error
             );

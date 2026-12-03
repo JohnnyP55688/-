@@ -220,7 +220,7 @@ internal sealed partial class InjectPageViewModel : ObservableObject
                              CustomMessageBox.Builder
                                              .NewFrom("选定进程已被注入")
                                              .WithButtons(MessageBoxButton.OK)
-                                             .WithCaption("粉卫月")
+                                             .WithCaption("XIVLauncherCN (Pink）")
                                              .Show()
                         );
 
@@ -291,7 +291,7 @@ internal sealed partial class InjectPageViewModel : ObservableObject
         CustomMessageBox.Builder
                         .NewFrom("注入完成, 是否要退出 XIVLauncherCN")
                         .WithButtons(MessageBoxButton.YesNo)
-                        .WithCaption("粉卫月")
+                        .WithCaption("XIVLauncherCN (Pink）")
                         .Show();
 
     private void CancelPendingAutoInject()

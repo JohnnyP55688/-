@@ -43,7 +43,7 @@ public partial class SettingsWindow
             CustomMessageBox.Show
             (
                 $"保存设置失败：{ex.Message}",
-                "粉卫月",
+                "XIVLauncherCN (Pink）",
                 MessageBoxButton.OK,
                 MessageBoxImage.Warning,
                 parentWindow: this

@@ -11,7 +11,7 @@ internal sealed class WPFGameLaunchPresenter
     IDialogService dialogService
 ) : IGameLaunchPresenter
 {
-    private const string LAUNCHER_TITLE = "粉卫月";
+    private const string LAUNCHER_TITLE = "XIVLauncherCN (Pink）";
 
     public MainWindowViewModel? Host { get; set; }
 

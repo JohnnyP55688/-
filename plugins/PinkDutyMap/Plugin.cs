@@ -44,7 +44,7 @@ public sealed class Plugin : IDalamudPlugin
         windows.AddWindow(window);
         Interface.UiBuilder.Draw += windows.Draw;
         Interface.UiBuilder.OpenMainUi += window.Toggle;
-        Commands.AddHandler("/pinkmap", new CommandInfo((_, _) => window.Toggle()) { HelpMessage = "打开粉卫月副本地图" });
+        Commands.AddHandler("/pinkmap", new CommandInfo((_, _) => window.Toggle()) { HelpMessage = "打开XIVLauncherCN (Pink）副本地图" });
         Framework.Update += OnUpdate;
     }
 
@@ -79,7 +79,7 @@ public sealed class Plugin : IDalamudPlugin
         windows.RemoveAllWindows();
     }
 
-    private sealed class DutyMapWindow() : Window("粉卫月副本地图###PinkDutyMap")
+    private sealed class DutyMapWindow() : Window("XIVLauncherCN (Pink）副本地图###PinkDutyMap")
     {
         private const int MaxPoints = 4096;
         private readonly List<Vector3> trail = [];

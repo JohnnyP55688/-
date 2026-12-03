@@ -11,7 +11,7 @@
     xmlns:main="clr-namespace:XIVLauncher.Windows.Main"
     xmlns:main1="clr-namespace:XIVLauncher.Windows.ViewModel.Main"
     mc:Ignorable="d"
-    Title="粉卫月"
+    Title="XIVLauncherCN (Pink）"
     Width="1160"
     Height="710"
     MinWidth="900"

@@ -87,7 +87,7 @@ public partial class CaptchaInputWindow : Window
             CustomMessageBox.Show
             (
                 $"刷新验证码失败：{ex.Message}",
-                "粉卫月",
+                "XIVLauncherCN (Pink）",
                 MessageBoxButton.OK,
                 MessageBoxImage.Warning,
                 parentWindow: this
@@ -130,7 +130,7 @@ public partial class CaptchaInputWindow : Window
             CustomMessageBox.Show
             (
                 $"刷新验证码失败：{ex.Message}",
-                "粉卫月",
+                "XIVLauncherCN (Pink）",
                 MessageBoxButton.OK,
                 MessageBoxImage.Warning,
                 parentWindow: this

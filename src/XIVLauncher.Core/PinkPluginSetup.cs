@@ -51,7 +51,7 @@ public static class PinkPluginSetup
         var existingLauncher = Path.Combine(roaming, "XIVLauncherCN");
         if (string.Equals(Path.GetFullPath(paths.RoamingPath).TrimEnd(Path.DirectorySeparatorChar),
                 existingLauncher, StringComparison.OrdinalIgnoreCase))
-            throw new InvalidOperationException("粉卫月需要独立配置目录。");
+            throw new InvalidOperationException("XIVLauncherCN (Pink）需要独立配置目录。");
 
         var packagedMap = Path.Combine(paths.BaseDirectory, "PinkPlugins", MapPlugin);
         if (!File.Exists(Path.Combine(packagedMap, MapPlugin + ".dll")))
@@ -69,7 +69,7 @@ public static class PinkPluginSetup
         var configFile = Path.Combine(paths.RoamingPath, "dalamudConfig.json");
         var original = File.Exists(configFile) ? File.ReadAllText(configFile) : null;
         var config = original == null ? new JsonObject() : JsonNode.Parse(original)?.AsObject()
-            ?? throw new InvalidOperationException("无法读取粉卫月的 Dalamud 设置。");
+            ?? throw new InvalidOperationException("无法读取XIVLauncherCN (Pink）的 Dalamud 设置。");
         var settings = config["DevPluginSettings"] as JsonObject ?? new JsonObject();
         if (config["DevPluginSettings"] == null) config["DevPluginSettings"] = settings;
 
@@ -78,7 +78,7 @@ public static class PinkPluginSetup
             JsonArray array => array,
             JsonObject wrapper when wrapper["$values"] is JsonArray array => array,
             null => new JsonArray(),
-            _ => throw new InvalidOperationException("粉卫月的插件目录格式无法识别。"),
+            _ => throw new InvalidOperationException("XIVLauncherCN (Pink）的插件目录格式无法识别。"),
         };
         if (config["DevPluginLoadLocations"] == null) config["DevPluginLoadLocations"] = locations;
 
@@ -114,7 +114,7 @@ public static class PinkPluginSetup
 
         var unavailable = Imported.Where(name => !sources.ContainsKey(name) && !File.Exists(InstalledAssembly(paths, name))).ToArray();
         return unavailable.Length == 0
-            ? "首日组件已装到粉卫月。进游戏可输入 /pinkmap 打开地图。"
+            ? "首日组件已装到XIVLauncherCN (Pink）。进游戏可输入 /pinkmap 打开地图。"
             : $"地图组件已安装。未找到可导入的版本：{string.Join("、", unavailable)}。";
     }
 

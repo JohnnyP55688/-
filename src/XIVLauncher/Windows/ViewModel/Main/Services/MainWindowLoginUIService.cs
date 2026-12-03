@@ -106,7 +106,7 @@ public sealed class MainWindowLoginUIService
         CustomMessageBox.Show
         (
             message,
-            "粉卫月",
+            "XIVLauncherCN (Pink）",
             MessageBoxButton.OK,
             MessageBoxImage.Error,
             parentWindow: window

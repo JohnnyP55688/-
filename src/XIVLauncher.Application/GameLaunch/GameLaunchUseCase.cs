@@ -32,7 +32,7 @@ public sealed class GameLaunchUseCase
     IGameLaunchPresenter     presenter
 ) : IGameLaunchUseCase
 {
-    private const string LAUNCHER_TITLE = "粉卫月";
+    private const string LAUNCHER_TITLE = "XIVLauncherCN (Pink）";
 
     private static readonly string[] GameProcessNames = ["ffxiv_dx11", "ffxiv"];
 

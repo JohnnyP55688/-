@@ -12,7 +12,7 @@ internal sealed class WPFUpdatePresenter
     IServiceProvider services
 ) : IUpdatePresenter
 {
-    private const string LAUNCHER_TITLE = "粉卫月";
+    private const string LAUNCHER_TITLE = "XIVLauncherCN (Pink）";
 
     private LoadingDialog? loadingDialog;
 

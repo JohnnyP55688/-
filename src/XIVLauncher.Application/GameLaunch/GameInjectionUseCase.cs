@@ -14,7 +14,7 @@ public sealed class GameInjectionUseCase
     IGameInjectionPresenter  presenter
 )
 {
-    private const string LAUNCHER_TITLE = "粉卫月";
+    private const string LAUNCHER_TITLE = "XIVLauncherCN (Pink）";
 
     public async Task<bool> InjectGameAsync
     (

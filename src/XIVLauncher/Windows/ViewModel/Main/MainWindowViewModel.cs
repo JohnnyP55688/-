@@ -33,7 +33,7 @@ internal partial class MainWindowViewModel : ObservableObject
 {
     private const int CURRENT_VERSION_LEVEL = 2;
 
-    private const string LAUNCHER_TITLE = "粉卫月";
+    private const string LAUNCHER_TITLE = "XIVLauncherCN (Pink）";
 
     private const string PRESUDO_PASSWORD = "********假的密码********";
 

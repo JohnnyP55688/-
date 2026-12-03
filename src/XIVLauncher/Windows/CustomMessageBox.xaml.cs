@@ -512,7 +512,7 @@ public partial class CustomMessageBox
     public class Builder
     {
         internal string           Text    = string.Empty;
-        internal string           Caption = "粉卫月";
+        internal string           Caption = "XIVLauncherCN (Pink）";
         internal string?          Description;
         internal MessageBoxButton Buttons       = MessageBoxButton.OK;
         internal MessageBoxResult DefaultResult = MessageBoxResult.None; // On enter

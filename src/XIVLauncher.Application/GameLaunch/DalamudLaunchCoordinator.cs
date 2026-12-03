@@ -60,7 +60,7 @@ public sealed class DalamudLaunchCoordinator
     )
     {
         if (!PinkPluginSetup.IsPreviewGameVersion(gamePath))
-            return new DalamudPrepareOutcome(DalamudPrepareResult.Failed, "这个游戏版本尚未加入粉卫月预览版的兼容范围。");
+            return new DalamudPrepareOutcome(DalamudPrepareResult.Failed, "这个游戏版本尚未加入XIVLauncherCN (Pink）预览版的兼容范围。");
 
         try
         {

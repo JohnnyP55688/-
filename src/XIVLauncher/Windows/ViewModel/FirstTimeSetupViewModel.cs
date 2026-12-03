@@ -107,14 +107,14 @@ internal sealed partial class FirstTimeSetupViewModel : ObservableObject
             var desktop      = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
             var launcherPath = AppPaths.ResolveExecutablePath();
 
-            shortcutService.CreateShortcut(desktop, "粉卫月", launcherPath);
+            shortcutService.CreateShortcut(desktop, "XIVLauncherCN (Pink）", launcherPath);
         }
         catch
         {
             dialogService.ShowMessage
             (
                 "创建桌面快捷方式失败，如有需要请稍后手动创建。",
-                "粉卫月",
+                "XIVLauncherCN (Pink）",
                 MessageBoxButton.OK,
                 MessageBoxImage.Exclamation
             );
@@ -239,7 +239,7 @@ internal sealed partial class FirstTimeSetupViewModel : ObservableObject
             var result = dialogService.ShowMessage
             (
                 "当前目录中没有检测到游戏安装，是否继续？你也可以稍后登录时再安装游戏。",
-                "粉卫月",
+                "XIVLauncherCN (Pink）",
                 MessageBoxButton.YesNo
             );
 
@@ -252,7 +252,7 @@ internal sealed partial class FirstTimeSetupViewModel : ObservableObject
             var result = dialogService.ShowMessage
             (
                 "你选择的游戏目录位于 C 盘。XIVLauncherCN 可能无法正常登录，建议将游戏移动到其他磁盘，或以管理员身份运行启动器。是否继续？",
-                "粉卫月",
+                "XIVLauncherCN (Pink）",
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Warning
             );

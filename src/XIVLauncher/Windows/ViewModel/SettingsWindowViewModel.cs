@@ -342,7 +342,7 @@ public sealed partial class SettingsWindowViewModel : ObservableObject
             dialogService.ShowMessage
             (
                 credTypeApplyResult.UserMessage ?? $"切换到 {requestedCredType.GetDisplayName()} 失败，请稍后重试。",
-                "粉卫月",
+                "XIVLauncherCN (Pink）",
                 MessageBoxButton.OK,
                 MessageBoxImage.Warning,
                 false,

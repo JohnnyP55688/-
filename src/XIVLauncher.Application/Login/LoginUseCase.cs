@@ -279,7 +279,7 @@ public sealed class LoginUseCase
 
             await presenter.ShowMessageAsync
             (
-                new LoginPresentationRequest("粉卫月", message),
+                new LoginPresentationRequest("XIVLauncherCN (Pink）", message),
                 LoginMessageKind.Error,
                 LoginFailureSeverity.Unexpected
             ).ConfigureAwait(false);
@@ -348,7 +348,7 @@ public sealed class LoginUseCase
 
             await presenter.ShowMessageAsync
             (
-                new LoginPresentationRequest("粉卫月", "获取服务器信息失败, 无法登录"),
+                new LoginPresentationRequest("XIVLauncherCN (Pink）", "获取服务器信息失败, 无法登录"),
                 LoginMessageKind.Error,
                 LoginFailureSeverity.Recoverable
             ).ConfigureAwait(false);
@@ -634,7 +634,7 @@ public sealed class LoginUseCase
             case LoginState.NoService:
                 await presenter.ShowMessageAsync
                 (
-                    new LoginPresentationRequest("粉卫月", "该账号无游戏游玩权限, 请检查当前账号状态"),
+                    new LoginPresentationRequest("XIVLauncherCN (Pink）", "该账号无游戏游玩权限, 请检查当前账号状态"),
                     LoginMessageKind.Error,
                     LoginFailureSeverity.Informational
                 ).ConfigureAwait(false);
@@ -644,7 +644,7 @@ public sealed class LoginUseCase
             case LoginState.NoTerms:
                 await presenter.ShowMessageAsync
                 (
-                    new LoginPresentationRequest("粉卫月", "该账号尚未接受游玩使用条款, 请前往官方启动器进行相关操作"),
+                    new LoginPresentationRequest("XIVLauncherCN (Pink）", "该账号尚未接受游玩使用条款, 请前往官方启动器进行相关操作"),
                     LoginMessageKind.Error,
                     LoginFailureSeverity.Recoverable
                 ).ConfigureAwait(false);
@@ -654,7 +654,7 @@ public sealed class LoginUseCase
             case LoginState.NeedsPatchBoot:
                 await presenter.ShowMessageAsync
                 (
-                    new LoginPresentationRequest("粉卫月", "部分游戏文件损坏, 当前无法更新与启动游戏, 请重新安装游戏"),
+                    new LoginPresentationRequest("XIVLauncherCN (Pink）", "部分游戏文件损坏, 当前无法更新与启动游戏, 请重新安装游戏"),
                     LoginMessageKind.Error,
                     LoginFailureSeverity.Recoverable
                 ).ConfigureAwait(false);
@@ -665,7 +665,7 @@ public sealed class LoginUseCase
                 Log.Error("loginResult.State == NeedRetry");
                 await presenter.ShowMessageAsync
                 (
-                    new LoginPresentationRequest("粉卫月", "登录失败, 建议尝试重新扫码登录"),
+                    new LoginPresentationRequest("XIVLauncherCN (Pink）", "登录失败, 建议尝试重新扫码登录"),
                     LoginMessageKind.Information,
                     LoginFailureSeverity.Informational
                 ).ConfigureAwait(false);
@@ -681,7 +681,7 @@ public sealed class LoginUseCase
             (
                 new LoginPresentationRequest
                 (
-                    "粉卫月",
+                    "XIVLauncherCN (Pink）",
                     $"发生了不可能发生的事情\n\nProcessLoginResult: loginResult.State should have been Launcher.LoginState.Ok (Actual: {loginResult.State})"
                 ),
                 LoginMessageKind.Error,
@@ -732,7 +732,7 @@ public sealed class LoginUseCase
 
             await presenter.ShowMessageAsync
             (
-                new LoginPresentationRequest("粉卫月", message),
+                new LoginPresentationRequest("XIVLauncherCN (Pink）", message),
                 LoginMessageKind.Error,
                 LoginFailureSeverity.Unexpected
             ).ConfigureAwait(false);

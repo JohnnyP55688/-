@@ -1,13 +1,17 @@
-# 粉卫月 0.1.2
+# XIVLauncherCN (Pink） 0.1.3
+
+- 启动器窗口、快捷方式和产品显示名统一为 XIVLauncherCN (Pink）。
+
+# XIVLauncherCN (Pink） 0.1.2
 
 - 登录页左栏改为全幅广告，三个广告位可切换并支持 GitHub 图片配置。
 - 插件组件和服务与赞助入口移到右下角。
 
-# 粉卫月 0.1.1
+# XIVLauncherCN (Pink） 0.1.1
 
 - 更新检查直接使用 GitHub Releases 的公开下载文件，避开 GitHub 匿名 API 限流。
 
-# 粉卫月 0.1.0
+# XIVLauncherCN (Pink） 0.1.0
 
 - 增加独立登录页、三个赞助广告位和服务说明。
 - 接入 WrathCombo、Questionable 与依赖的本地导入和加载状态。

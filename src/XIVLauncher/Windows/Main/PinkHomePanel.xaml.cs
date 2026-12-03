@@ -174,7 +174,7 @@ public partial class PinkHomePanel
         panel.Children.Add(status);
         panel.Children.Add(install);
         panel.Children.Add(result);
-        var dialog = CreateDialog("粉卫月 · 插件组件", panel);
+        var dialog = CreateDialog("XIVLauncherCN (Pink） · 插件组件", panel);
         var timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(3) };
         timer.Tick += (_, _) => Refresh();
         dialog.Closed += (_, _) => timer.Stop();
@@ -206,7 +206,7 @@ public partial class PinkHomePanel
         actions.Children.Add(contact);
         actions.Children.Add(updates);
         panel.Children.Add(actions);
-        CreateDialog("粉卫月 · 服务与赞助", panel).ShowDialog();
+        CreateDialog("XIVLauncherCN (Pink） · 服务与赞助", panel).ShowDialog();
     }
 
     private Window CreateDialog(string title, StackPanel panel) => new()
